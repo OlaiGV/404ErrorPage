@@ -1,35 +1,136 @@
-body {
-  padding: 40px 0;
-  background: #fff;
-  font-family: "Arvo", serif;
-  overflow: hidden;
+/* ================= CSS Variables ================= */
+:root {
+  --bg: #ffffff;
+  --text-primary: #1a1a2e;
+  --text-secondary: #555;
+  --accent: #39ac31;
+  --accent-hover: #2d8a26;
+  --font: "Arvo", serif;
 }
 
-.page_404 img {
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111827;
+    --text-primary: #f3f4f6;
+    --text-secondary: #9ca3af;
+  }
+}
+
+/* ================= Reset & Base ================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  font-family: var(--font);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  transition: background 0.3s ease, color 0.3s ease;
+  color: var(--text-primary);
+}
+
+/* ================= Layout ================= */
+.page_404 {
   width: 100%;
 }
 
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* ================= 404 Illustration ================= */
 .four_zero_four_bg {
   background-image: url(../images/bg.gif);
-  height: 500px;
+  height: 400px;
   background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .four_zero_four_bg h1 {
-  font-size: 80px;
+  font-size: clamp(60px, 12vw, 100px);
+  color: var(--text-primary);
 }
 
-.four_zero_four_bg h3 {
-  font-size: 80px;
+/* ================= Content Box ================= */
+.content_box_404 {
+  margin-top: -30px;
+  padding: 1rem;
 }
 
+.content_box_404 h2 {
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  margin-bottom: 0.75rem;
+  color: var(--text-primary);
+}
+
+.content_box_404 p {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+}
+
+/* ================= Button ================= */
 .link_404 {
-  color: #fff !important;
-  padding: 10px 20px;
-  background: #39ac31;
-  margin: 20px 0;
   display: inline-block;
+  color: #fff;
+  background: var(--accent);
+  padding: 12px 28px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+  transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 14px rgba(57, 172, 49, 0.35);
 }
-.contant_box_404 {
-  margin-top: -50px;
+
+.link_404:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(57, 172, 49, 0.45);
+}
+
+.link_404:active {
+  transform: translateY(0);
+}
+
+.link_404:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 480px) {
+  .four_zero_four_bg {
+    height: 260px;
+  }
+
+  .content_box_404 {
+    margin-top: -10px;
+  }
+}
+
+/* ================= Reduced Motion ================= */
+@media (prefers-reduced-motion: reduce) {
+  .four_zero_four_bg {
+    background-image: none;
+  }
+
+  .link_404 {
+    transition: none;
+  }
 }
